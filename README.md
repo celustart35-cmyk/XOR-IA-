@@ -1,0 +1,2 @@
+# XOR-IA-
+Inteligencia artificial 
