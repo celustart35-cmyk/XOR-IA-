@@ -24,7 +24,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y git zip unzip autoconf automake libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
           pip install --upgrade pip
-          pip install buildozer "cython<3"
+          pip install buildozer
 
       - name: Primer pase (descarga el SDK, puede fallar)
         run: buildozer -v android debug || true
