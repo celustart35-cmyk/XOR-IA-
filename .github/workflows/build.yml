@@ -26,6 +26,15 @@ jobs:
           pip install --upgrade pip
           pip install buildozer "cython<3"
 
+      - name: Primer pase (descarga el SDK, puede fallar)
+        run: buildozer -v android debug || true
+
+      - name: Instalar build-tools estable
+        run: |
+          SDK=$HOME/.buildozer/android/platform/android-sdk
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0" || true
+          ls $SDK/build-tools
+
       - name: Compilar APK
         run: buildozer -v android debug
 
